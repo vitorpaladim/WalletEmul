@@ -29,26 +29,26 @@ Marque `[x]` quando terminar cada item. Uma tarefa por vez, sem pular.
   - Um `record` com o campo `nome`.
   - ✅ Pronto quando: o projeto compila sem erro.
 
-- [ ] **6. Criar `POST /api/v1/hello` guardando numa lista**
+- [x] **6. Criar `POST /api/v1/hello` guardando numa lista**
   - Usar `@PostMapping` e `@RequestBody`.
   - Gerar o id com `UUID.randomUUID()` e guardar numa `List` dentro do Controller.
   - ✅ Pronto quando: o `Invoke-RestMethod` com POST devolve o registro criado.
 
-- [ ] **7. Criar `GET /api/v1/hello/{id}`**
+- [x] **7. Criar `GET /api/v1/hello/{id}`**
   - Usar `@GetMapping("/{id}")` e `@PathVariable`.
   - Procurar o registro na lista.
   - ✅ Pronto quando: buscar o id criado no passo 6 devolve o registro.
 
-- [ ] **8. Devolver os status certos**
+- [x] **8. Devolver os status certos**
   - POST responde `201 Created` (usar `ResponseEntity`).
   - GET de id inexistente responde `404`.
   - ✅ Pronto quando: os dois status aparecem no teste.
 
-- [ ] **9. Validar o nome**
+- [x] **9. Validar o nome**
   - `@NotBlank` e `@Size(max = 50)` no `HelloRequest`, e `@Valid` no Controller.
   - ✅ Pronto quando: um nome vazio devolve `400`.
 
-- [ ] **10. Separar em camadas: criar o `HelloService`**
+- [x] **10. Separar em camadas: criar o `HelloService`**
   - Tirar a lista e a lógica do Controller e passar para um `@Service`.
   - O Controller só chama o Service.
   - ✅ Pronto quando: tudo continua funcionando igual.
@@ -58,8 +58,8 @@ Marque `[x]` quando terminar cada item. Uma tarefa por vez, sem pular.
 ## Fase 2: trocar a memória pelo banco de dados
 
 ### A FAZER
-- [ ] **11. Ligar o PostgreSQL** (Serviços do Windows) e criar o usuário e o banco pelo DBeaver.
-- [ ] **12. Religar as dependências de banco no `pom.xml`** e configurar o `application.properties`.
+- [x] **11. Ligar o PostgreSQL** (Serviços do Windows) e criar o usuário e o banco pelo DBeaver.
+- [x] **12. Religar as dependências de banco no `pom.xml`** e configurar o `application.properties`.
 - [ ] **13. Criar a tabela com o Flyway** (`V1__create_hello_table.sql`) e vê-la no DBeaver.
 - [ ] **14. Criar a Entity `Hello`.**
 - [ ] **15. Criar o `HelloRepository`.**
