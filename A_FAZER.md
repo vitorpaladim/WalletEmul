@@ -75,6 +75,60 @@ Marque `[x]` quando terminar cada item. Uma tarefa por vez, sem pular.
 - [ ] **18. Tratamento de erros padronizado** (`GlobalExceptionHandler`).
 - [ ] **19. Primeiro teste de unidade** (`HelloServiceTest`).
 - [ ] **20. Teste do Controller** (`HelloControllerTest`).
+  - Usar `@WebMvcTest` e um Service de mentira (`@MockitoBean`).
+  - Testar: POST válido devolve 201, nome vazio devolve 400, id inexistente devolve 404.
+  - ✅ Pronto quando: os testes ficam verdes sem ligar a aplicação nem o banco.
+
+---
+
+## Fase 4: fechar a versão 0.1
+
+### A FAZER
+- [ ] **21. Mensagens de validação em português**
+  - `@NotBlank(message = "...")` e `@Size(max = 50, message = "...")` no `HelloRequest`.
+  - ✅ Pronto quando: o 400 mostra `"nome é obrigatório"`.
+
+- [ ] **22. Resolver o teste que precisa de Docker**
+  - O `WalletEmuApplicationTests` usa Testcontainers e falha sem Docker.
+  - Decidir: ligar o Docker Desktop ou ajustar/remover esse teste.
+  - ✅ Pronto quando: `.\mvnw.cmd test` termina com `BUILD SUCCESS`.
+
+- [ ] **23. Teste de integração com o banco de verdade**
+  - Um teste que sobe a aplicação inteira e faz POST + GET de ponta a ponta.
+  - ✅ Pronto quando: o teste cadastra, busca e encontra o registro.
+
+- [ ] **24. Limpeza do código**
+  - Apagar o código antigo comentado, o endpoint de teste `/hello` e imports sem uso.
+  - Arrumar a formatação (Ctrl + Alt + L em cada arquivo).
+  - ✅ Pronto quando: nenhum aviso amarelo/cinza no IntelliJ.
+
+- [ ] **25. README**
+  - O que é o projeto, a stack, como ligar o PostgreSQL, a variável `DB_PASSWORD`, como rodar e testar.
+  - ✅ Pronto quando: alguém consegue rodar o projeto só lendo o README.
+
+- [ ] **26. Commit e tag da versão 0.1**
+  - `git tag v0.1.0` e `git push --tags`.
+  - ✅ Pronto quando: a versão aparece em "Releases/Tags" no GitHub.
+
+---
+
+## Fase 5: versão 0.2, usuários e login
+
+### A FAZER
+- [ ] **27. Tabela de usuários** (migration `V3`: id, nome, username, e-mail, senha, data de criação).
+- [ ] **28. Entity `Usuario` e `UsuarioRepository`.**
+- [ ] **29. Cadastro de usuário: `POST /api/v1/usuarios`**
+  - Validar e-mail, username e senha. Não deixar repetir username/e-mail (409).
+- [ ] **30. Senha com hash (BCrypt)**
+  - Nunca guardar a senha em texto puro. Nunca devolver a senha na API.
+  - ✅ Pronto quando: no DBeaver a senha aparece embaralhada (`$2a$10$...`).
+- [ ] **31. Login: `POST /api/v1/auth/login`**
+  - Confere username e senha e devolve um token (JWT).
+- [ ] **32. Proteger os endpoints com Spring Security**
+  - Sem token, a API responde 401.
+  - ✅ Pronto quando: o `/api/v1/hello` só funciona com o token.
+- [ ] **33. Testes do cadastro e do login.**
+- [ ] **34. Atualizar o README e fechar a versão 0.2.**
 
 ---
 
